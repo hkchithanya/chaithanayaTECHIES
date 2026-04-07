@@ -1,0 +1,39 @@
+# Payroll System Microproject
+
+print("--- Employee Salary Calculator ---")
+
+# 1. Taking Inputs from the user
+name = input("Enter Employee Name: ")
+hours_worked = float(input("Enter total hours worked: "))
+hourly_wage = float(input("Enter hourly wage: "))
+
+# 2. Setting constants
+tax_rate = 0.15 # 15% tax
+overtime_limit = 40
+
+# 3. Logic for Salary and Overtime
+if hours_worked > overtime_limit:
+    # Calculating overtime for hours above 40
+    regular_pay = overtime_limit * hourly_wage
+    overtime_hours = hours_worked - overtime_limit
+    overtime_pay = overtime_hours * (hourly_wage * 1.5)
+    
+    gross_salary = regular_pay + overtime_pay
+else:
+    # Simple calculation if no overtime
+    gross_salary = hours_worked * hourly_wage
+    overtime_hours = 0
+
+# 4. Calculating Tax and Net Salary
+tax_amount = gross_salary * tax_rate
+net_salary = gross_salary - tax_amount
+
+# 5. Displaying the Result (The Payslip)
+print("--- PAYSLIP ---")
+print("Employee Name:", name)
+print("Regular Hours: 40" if hours_worked > 40 else f"Regular Hours: {hours_worked}")
+print("Overtime Hours:", overtime_hours)
+print("Gross Salary: ₹", gross_salary)
+print("Tax Deducted (15%): ₹", tax_amount)
+print("Total Net Salary: ₹", net_salary)
+print("----------------")
